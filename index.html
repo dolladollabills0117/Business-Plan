@@ -18,11 +18,10 @@
   .logo-word { font-family:Fraunces,Georgia,serif; font-weight:600; font-size:26px; color:var(--ink); letter-spacing:-0.3px; }
   .slogan { font-family:Fraunces,Georgia,serif; font-weight:600; margin:8px 0 0; font-size:18px; color:var(--ink); }
   .slogan em { color:var(--orange); font-style:italic; }
-  nav { background:transparent; padding-bottom:12px; }
-  nav .wrap { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
-  nav a { color:var(--ink); text-decoration:none; font-weight:500; padding:8px 14px; border-radius:999px; background:var(--card); border:1px solid #e8c9ad; font-size:14px; }
-  nav a:hover { border-color:var(--orange); color:var(--orange); }
-  nav a.active { background:var(--orange); border-color:var(--orange); color:#fff; }
+  nav { background:var(--orange); position:sticky; top:0; z-index:5; }
+  nav .wrap { display:flex; gap:6px; overflow-x:auto; padding-top:8px; padding-bottom:8px; }
+  nav a { color:#fff; text-decoration:none; font-weight:500; padding:8px 14px; border-radius:999px; white-space:nowrap; font-size:14px; }
+  nav a.active { background:#fff; color:var(--orange); }
   main { padding:24px 0 40px; }
   section { display:none; }
   section.active { display:block; }
