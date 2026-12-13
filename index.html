@@ -8,22 +8,24 @@
 <style>
   :root { --orange:#ff7a00; --peach:#F7E3D0; --card:#fffaf5; --ink:#141414; }
   * { box-sizing: border-box; }
+  html { scroll-behavior:smooth; }
   body { margin:0; background-color:var(--peach); background-image:radial-gradient(rgba(255,122,0,0.2) 5%, transparent 6%), radial-gradient(rgba(255,122,0,0.2) 5%, transparent 6%); background-size:80px 80px; background-position:0 0, 40px 40px; color:var(--ink); font-family:Inter,"Helvetica Neue",Arial,sans-serif; font-weight:400; line-height:1.6; }
-  .logo { display:flex; align-items:center; gap:10px; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header { background:transparent; padding:56px 20px 28px; text-align:center; }
+  .logo { display:flex; align-items:center; justify-content:center; gap:10px; margin:0; }
   .logo-mark { width:36px; height:36px; border-radius:10px; background:var(--orange); display:inline-flex; align-items:center; justify-content:center; }
   .logo-mark span { width:12px; height:12px; border:3px solid #fff; border-radius:50%; display:block; }
   .logo-word { font-family:Fraunces,Georgia,serif; font-weight:600; font-size:26px; color:var(--ink); letter-spacing:-0.3px; }
-  header { background:transparent; padding:56px 20px 28px; text-align:center; }
-  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
-  .brand { font-family:Fraunces,Georgia,serif; font-size:36px; font-weight:600; color:var(--ink); margin:0; letter-spacing:-0.5px; }
-  .slogan { font-family:Fraunces,Georgia,serif; font-weight:600; margin:2px 0 0; font-size:18px; color:var(--ink); }
+  .slogan { font-family:Fraunces,Georgia,serif; font-weight:600; margin:8px 0 0; font-size:18px; color:var(--ink); }
   .slogan em { color:var(--orange); font-style:italic; }
   nav { background:transparent; padding-bottom:12px; }
   nav .wrap { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
   nav a { color:var(--ink); text-decoration:none; font-weight:500; padding:8px 14px; border-radius:999px; background:var(--card); border:1px solid #e8c9ad; font-size:14px; }
   nav a:hover { border-color:var(--orange); color:var(--orange); }
+  nav a.active { background:var(--orange); border-color:var(--orange); color:#fff; }
   main { padding:24px 0 40px; }
-  section { display:block; margin-bottom:64px; }
+  section { display:none; }
+  section.active { display:block; }
   h2 { font-family:Fraunces,Georgia,serif; font-size:28px; font-weight:600; color:var(--ink); border-bottom:1px solid #e8c9ad; padding-bottom:8px; margin:0 0 18px; }
   h3 { font-family:Fraunces,Georgia,serif; font-size:19px; font-weight:600; margin:26px 0 8px; }
   p, li { font-size:16px; }
@@ -33,12 +35,9 @@
   table { width:100%; border-collapse:collapse; background:var(--card); margin:12px 0 18px; }
   th { background:var(--orange); color:#fff; text-align:left; padding:9px 10px; font-size:14px; font-weight:600; }
   td { padding:9px 10px; border-bottom:1px solid #f0c9a6; font-size:14px; }
-  .tag { display:inline-block; background:var(--orange); color:#fff; font-weight:600; font-size:12px; padding:2px 8px; border-radius:999px; margin-right:6px; }
   .step-label { font-weight:600; }
-  .btn { display:inline-block; background:var(--orange); color:#fff; font-weight:600; text-decoration:none; padding:12px 22px; border-radius:999px; margin-top:8px; }
+  .tbd { font-style:italic; color:#8a4b00; background:#fff1e0; border:1px dashed var(--orange); padding:0 4px; border-radius:3px; }
   footer { background:transparent; border-top:2px solid var(--orange); text-align:center; font-size:13px; padding:20px; }
-  .logo { justify-content:center; }
-  html { scroll-behavior:smooth; }
 </style>
 </head>
 <body>
@@ -52,14 +51,12 @@
 
 <nav>
   <div class="wrap">
-    <a href="#overview">Overview</a>
-    <a href="#model">How it makes money</a>
-    <a href="#focus">Current focus</a>
-    <a href="#number">The number to watch</a>
-    <a href="#know">What we know</a>
-    <a href="#scripts">Sales scripts</a>
-    <a href="#week1">Week one: Essex calls</a>
-    <a href="#demo">App demo</a>
+    <a href="#overview" data-tab="overview">Overview</a>
+    <a href="#how" data-tab="how">How It Works</a>
+    <a href="#market" data-tab="market">Market and Edge</a>
+    <a href="#growth" data-tab="growth">Growth Plan</a>
+    <a href="#numbers" data-tab="numbers">Business Model and Numbers</a>
+    <a href="#founder" data-tab="founder">Founder and Roadmap</a>
   </div>
 </nav>
 
@@ -67,194 +64,141 @@
 <div class="wrap">
 
 <section id="overview">
-  <h2>What we're building</h2>
-  <p>Coveredly is a human-first insurance matching service. Policyholders take a two-minute quiz and get matched to one licensed agent, matched on where they live, what they need covered, and how they want to be talked to. Free to the policyholder; the agent pays a monthly subscription for the match.</p>
-  <p>Coveredly originates in Essex County, New Jersey. The owner is from West Orange. That local credibility is a real asset on a cold call and is why Essex is the first county.</p>
+  <h2>Overview</h2>
 
-  <div class="card">
-    <p><span class="step-label">The match is the product.</span> Insurance is the only purchase where the person you buy from becomes the person you call on the worst day of your life, and on the best ones. The first house, the new baby, the kid's first car. The house fire, the accident, the death. Agents take those calls, and that relationship is the whole job. It has been overlooked for decades because agents were sold names and phone numbers instead of people, which is a large part of why insurance has the reputation it has. Coveredly exists to build the bridge between a policyholder and an agent so that relationship can actually start.</p>
-  </div>
+  <h3>Mission and Tagline</h3>
+  <p>Coveredly matches each policyholder with one licensed agent they can build a real relationship with. Tagline: Insurance. Made Human.</p>
 
-  <p><span class="step-label">The quiz is the matching data.</span> It already collects communication style, language, contact preference, response speed, option-presentation preference, buyer stage, and lines of business (auto, home/renters/condo, umbrella, life). Most lead vendors don't ask for this. Saying "communication style" is honest and defensible; claiming "personality matching" would overreach what a two-minute quiz can know.</p>
+  <h3>The Problem and the Fix</h3>
+  <p>Policyholders get flooded with calls and texts after requesting a quote. Agents buy leads that other agents also buy, so the same person gets called over and over. Coveredly replaces that with one matched agent per policyholder. The policyholder takes a short quiz about where they live, what they need covered, and how they like to be contacted. Coveredly then matches them with one agent, and a communications professional manually approves each match.</p>
 
-  <div class="card">
-    <p><span class="step-label">The cap protects the match.</span> Agents are limited to five per county. A match that goes to five people isn't a match, it's the shark tank, and it's why agents distrust lead vendors. A hard cap is the only structural fix, and it is the one promise a lead vendor cannot copy. Scarcity is also what earns the right to charge $349 and eventually more.</p>
-  </div>
-
-  <h3>See it in action</h3>
-  <p>Open the Coveredly Mobile App Demo to see the experience.</p>
-  <a class="btn" href="#demo">Go to the app demo</a>
+  <h3>Current Traction</h3>
+  <p><span class="tbd">[TRACTION: zero as of December 2026. No agents or policyholders are onboarded yet.]</span> The goal is to reach first traction by spring 2027.</p>
 </section>
 
-<section id="model">
-  <h2>How it makes money</h2>
+<section id="how">
+  <h2>How It Works</h2>
+
+  <h3>For Policyholders (Free)</h3>
+  <ol>
+    <li>Take the two-minute quiz.</li>
+    <li>Get matched with one licensed agent, approved by a communications professional.</li>
+    <li>Talk to that agent directly.</li>
+  </ol>
+  <p>The policyholder pays nothing to Coveredly.</p>
+
+  <h3>For Founding Agents ($39/mo)</h3>
+  <p>The founding rate is $39 a month for 6 matched leads, which is $6.50 per lead. Agents do not pay during the current phase. Billing starts when matching begins.</p>
+
+  <h3>Anti-Spam and Lead Replacement Rules</h3>
+  <ul>
+    <li>Each policyholder is matched with one agent, not a list of five.</li>
+    <li>Each county is capped at five agents.</li>
+    <li>Each match is manually approved by a communications professional.</li>
+    <li><span class="step-label">Lead replacement:</span> if a lead has a wrong or disconnected phone number, fake contact information, is a duplicate, or lives outside New Jersey, Coveredly replaces it at no charge. Before requesting a replacement, the agent must make at least 3 contact attempts over 7 days.</li>
+    <li><span class="step-label">No replacement for:</span> no sale, price shopping, or a carrier declining the risk.</li>
+  </ul>
+</section>
+
+<section id="market">
+  <h2>Market and Edge</h2>
+
+  <h3>Target Audience</h3>
+  <ul>
+    <li>Policyholders in New Jersey, starting in Essex County.</li>
+    <li>Independent 1099 agents who are tired of recycled and shared leads.</li>
+    <li>Referral partners in Essex County: property managers, realtors, and loan officers. <span class="tbd">[CONFIRM: the role these partners play in the plan.]</span></li>
+  </ul>
+
+  <h3>Competitor Comparison</h3>
+  <p>Shared lead vendors and marketplaces sell the same lead to several agents. The sources below list shared leads at about $5 to $30 each, and exclusive leads at about $25 to $120. <span class="tbd">[CONFIRM: review each source before publishing.]</span></p>
+  <ul>
+    <li>InSifter Lead Cost Guide</li>
+    <li>OneLife Marketing Solutions 2026 Pricing Guide</li>
+    <li>Maverick Marketing 2026 Insurance Lead Cost Breakdown</li>
+    <li>GetInsureLeads Vendor Price Index</li>
+    <li>DialSheet 2026 Insurance Lead Cost Analysis</li>
+    <li>Vivin Sales US Insurance Lead Comparison (documents distribution caps: EverQuote resells shared leads to up to 3 agents; QuoteWizard, MediaAlpha, and Hometown Quotes to up to 4)</li>
+  </ul>
+
+  <h3>Why Coveredly Wins</h3>
+  <ul>
+    <li>One agent per policyholder, instead of shared leads sold to several agents.</li>
+    <li>A five-agent county cap.</li>
+    <li>Matching on communication style, language, and contact preference.</li>
+    <li>Manual approval by a communications professional.</li>
+    <li>Agents stay in the relationship, which is the part AI cannot replace.</li>
+  </ul>
+</section>
+
+<section id="growth">
+  <h2>Growth Plan</h2>
+
+  <h3>The Bootstrapped Flywheel</h3>
+  <p>Each matched agent and policyholder pair becomes proof for the next agent. Early matches come from the founder's network and direct outreach, then from agent referrals. <span class="tbd">[CONFIRM: flywheel steps once the first agents are onboarded.]</span></p>
+
+  <h3>Agent Acquisition</h3>
+  <ul>
+    <li>Direct outreach to independent 1099 agents in New Jersey, starting with Essex County. Outreach is tracked in the Agent Outreach sheet.</li>
+    <li>LinkedIn posts that explain how Coveredly works for agents and policyholders. Posts end with a question to start discussion.</li>
+    <li>A demo of the mobile app, shared with agents and policyholders.</li>
+  </ul>
+
+  <h3>Consumer Acquisition</h3>
+  <ul>
+    <li>Essex County outreach to property managers, realtors, and loan officers, starting with a week-one call plan. <span class="tbd">[CONFIRM: the consumer channels to use first.]</span></li>
+    <li>The policyholder quiz at getcoveredly.com.</li>
+    <li><span class="tbd">[ADVERTISING BUDGET: monthly amount, to be decided. Advertising is currently limited by funding.]</span></li>
+  </ul>
+</section>
+
+<section id="numbers">
+  <h2>Business Model and Numbers</h2>
+
+  <h3>Subscription Tiers</h3>
   <table>
-    <thead><tr><th>Plan</th><th>Leads / month</th><th>Price / month</th><th>Per lead</th></tr></thead>
+    <thead><tr><th>Tier</th><th>Price</th><th>Matched leads</th><th>Cost per lead</th></tr></thead>
     <tbody>
-      <tr><td>Founding Package (locked for life)</td><td>6</td><td>$39</td><td>$6.50</td></tr>
-      <tr><td>Rapport Package</td><td>6</td><td>$99</td><td>$16.50</td></tr>
-      <tr><td>Dialogue Package</td><td>12</td><td>$199</td><td>$16.58</td></tr>
-      <tr><td>Fluency Package</td><td>28</td><td>$349</td><td>$12.46</td></tr>
+      <tr><td>Founding</td><td>$39/mo</td><td>6</td><td>$6.50</td></tr>
+      <tr><td>Rapport</td><td>$99/mo</td><td>6</td><td>$16.50</td></tr>
+      <tr><td>Dialogue</td><td>$199/mo</td><td>12</td><td>$16.58</td></tr>
+      <tr><td>Fluency</td><td>$349/mo</td><td>28</td><td>$12.46</td></tr>
+      <tr><td>Agency</td><td><span class="tbd">[PRICE: TBD]</span></td><td><span class="tbd">[TBD]</span></td><td><span class="tbd">[TBD]</span></td></tr>
     </tbody>
   </table>
+  <p>The Agency tier is for agencies that delegate leads to their agents. <span class="tbd">[CONFIRM: pricing, lead volume, and whether manual approval still applies.]</span></p>
 
-  <p><span class="step-label">The ceiling, stated plainly.</span> New Jersey has 21 counties, so five per county is 105 agents, the entire addressable market in this state. Fully filled at the entry plan (15 founders at $39, the other 90 at $99) that is roughly $9,500 a month, about $114k a year, before any upgrades. New Jersey alone is a solid small business, not a boom.</p>
+  <h3>Unit Economics and Overhead</h3>
+  <p>At the founding rate, Coveredly's price per lead is $6.50. Shared leads are priced at about $5 to $30, and exclusive leads at about $25 to $120, according to the sources in the Market and Edge tab. <span class="tbd">[OVERHEAD: monthly tools, software, and other costs, to be filled in.]</span></p>
 
-  <p><span class="step-label">What makes it a company is that it repeats.</span> The unit is one county: five agents, thirty policyholder requests a month, about $500 in monthly revenue. A second state is another ~$114k a year on the same playbook.</p>
-
-  <p><span class="step-label">Two caps, kept distinct in the pitch.</span> The founders cap (15) protects price, since $39 locked for life is a permanent 60% discount. The county cap (5) protects exclusivity. Fifteen founders at five per county fills three counties, so those three must be chosen deliberately before outreach starts, or founder slots get burned on counties nobody is working.</p>
-
-  <p><span class="step-label">Capacity is measured in leads, not agents.</span> Total leads promised per month must stay below monthly policyholder requests. An agent on the 28-lead plan consumes 28 of a county's 30 monthly requests alone, so upgrades are sold by reallocating capacity, not adding it.</p>
-</section>
-
-<section id="focus">
-  <h2>Current focus: the MVP</h2>
-  <p>The business has zero signups on both sides and the owner has no warm network of agents, so the cold-start sequence matters more than the effort. Getting agents first does not work: with nothing to deliver, the pitch is a promise, and the ask is "join a list."</p>
-
-  <p><span class="step-label">County order:</span> Essex first, then Bergen, Hudson and Monmouth. Essex is home turf. The owner is from West Orange, so a Montclair property manager is a neighbour, not a cold stranger. The Bergen, Hudson and Monmouth lists are already built and contact checked, and carry over as counties two and three.</p>
-
-  <div class="card">
-    <p><span class="tag">Step 1</span> <span class="step-label">Fill Essex.</span> 25 to 30 policyholder requests in Essex County. Not a consumer business; sales ammunition. Thirty waiting households turns the agent pitch from a promise into inventory. Three channels, in priority order:</p>
-    <ul>
-      <li><span class="step-label">Property managers</span> are the volume channel. Renters insurance requests from multi-unit buildings, plus condo owners (HO-6) and landlord policies on the buildings themselves. Sell this to agents as pipeline, not premium: a renters policy pays the agent almost nothing, but a 25-year-old renter needs auto this year, a home in three, and life when they have a child. Never let a county fill with renters-only demand.</li>
-      <li><span class="step-label">Realtors and mortgage loan officers</span> hand a free service to clients at the exact moment they need home and auto cover.</li>
-      <li><span class="step-label">Local Essex community groups.</span> Instagram is not the channel.</li>
-    </ul>
-    <p><span class="step-label">Compliance line, non-negotiable:</span> do not pay property managers, realtors, or loan officers per referral. Paying an unlicensed person for insurance business is regulated and would put the business at risk. Position Coveredly as a free benefit they offer their clients and tenants. No money changes hands.</p>
-  </div>
-
-  <div class="card">
-    <p><span class="tag">Step 2</span> <span class="step-label">Land the first 5 founding agents in Essex</span> using those real requests, hand-delivered. No matching engine needed: with five agents and a handful of policyholders, the owner connects them personally. Those first five become the proof used in every later cold email, and filling one county proves the unit.</p>
-  </div>
-
-  <div class="card">
-    <p><span class="tag">Step 3</span> <span class="step-label">Only then,</span> repeat in Bergen and go to cold volume.</p>
-  </div>
-
-  <p><span class="step-label">Supporting assets, built alongside:</span> a three-touch outreach sequence (phone script first, email second) with a specific opening line per agency and a referral ask on every yes; a one-page founding-agent pitch; answers to the four objections (no leads yet, another lead vendor, price, "is this a carrier?"); and a tracker logging sent, replied, quiz-taken, joined.</p>
-
-  <p><span class="step-label">Done means:</span> the owner opens one folder, picks a prospect, copies the message, sends, and logs the result, and we have real reply data to fix the offer with.</p>
-</section>
-
-<section id="number">
-  <h2>The number to watch</h2>
-  <div class="card">
-    <p>Policyholder quiz completions in Essex County. Thirty fills it; ten proves the channel works. Agent signups are not the measure, because joining costs them nothing, so a yes tells you little. Its driver is conversations with property managers, realtors and loan officers. If the number is low, count conversations before touching the quiz.</p>
-  </div>
-</section>
-
-<section id="know">
-  <h2>What we know</h2>
+  <h3>Revenue Milestones</h3>
   <ul>
-    <li>The founders rate is not charged today. The $39 a month locks in when matching begins, and the post-quiz email says the same. Never imply a charge today; never promise free leads.</li>
-    <li>Brand language: say policyholder, never household. The core line is "One policyholder, one agent." Lead with what Coveredly does; do not argue against other vendors. Copy must sound spoken, not written.</li>
-    <li>Scripts must never imply a relationship, customer or operation that does not exist. "New service," "starting," "built," not "I work with property managers in Bergen County."</li>
-    <li>The site currently shows the $39 founders rate with no standard price beside it, so the discount has no anchor. Showing $99 next to it is a cheap conversion win.</li>
+    <li>First agents onboarded: <span class="tbd">[TARGET DATE and NUMBER]</span>.</li>
+    <li>First paid matches: <span class="tbd">[TARGET DATE and NUMBER]</span>.</li>
+    <li>First traction: spring 2027.</li>
+    <li><span class="tbd">[REVENUE TARGET: to be set.]</span></li>
   </ul>
 </section>
 
-<section id="scripts">
-  <h2>Sales scripts</h2>
-  <p>Plain conversation, not a pitch. Read the lines in brackets as stage directions. Nothing here is a sale, since the policyholder side is free, so the goal is to get a yes to sending the link.</p>
+<section id="founder">
+  <h2>Founder and Roadmap</h2>
 
-  <div class="card">
-    <p><span class="tag">1</span> <span class="step-label">Property manager, phone call</span></p>
-    <p>Hi [Name], it's [Your name] with Coveredly. We're a new service here in Essex County. Got a quick minute?</p>
-    <p>[Wait for them to answer, then say:]</p>
-    <p>Awesome, thanks. Quick question: does somebody in your office end up chasing renters insurance certificates every month?</p>
-    <p>[Stop talking and let them answer. Don't fill the silence.]</p>
-    <p>That's exactly the problem we're built for. We have a free two-minute quiz you can drop in your move-in packet. The tenant takes it, and we match them with a licensed agent. Just one agent, not a list of them calling for a week. The agent handles the renters policy, so the certificate gets sorted without you chasing anyone.</p>
-    <p>It costs the building nothing, costs the tenant nothing, and there's no fee to you. I don't pay for referrals, and I won't. It just makes the requirement easy to meet.</p>
-    <p>Want me to send you the link so you can see if it's worth putting in the packet?</p>
-  </div>
+  <h3>Founder Advantage</h3>
+  <p>Esmeralda is the founder of Coveredly. She holds a P&amp;C license, is pursuing the CPCU designation, and is bilingual in English and Spanish. <span class="tbd">[CONFIRM: years of P&amp;C experience and personal lines background.]</span> Coveredly originates in Essex County, New Jersey.</p>
 
-  <div class="card">
-    <p><span class="tag">2</span> <span class="step-label">The text you send while still on the call</span></p>
-    <p>Hi [First name], here's that free thing I mentioned: https://tally.so/r/WJ92qR. Two minutes, no cost, and you get matched with one licensed agent instead of a list. Thanks, [Your first name]</p>
-    <p>[Then say out loud:] Just sent it. Could you forward it to one tenant today while it's fresh?</p>
-  </div>
+  <h3>Launch Phases</h3>
+  <ol>
+    <li>Now to spring 2027: onboard the first founding agents and run the Essex outreach plan. <span class="tbd">[CONFIRM: milestones.]</span></li>
+    <li>Spring 2027: first traction, with agents and policyholders matched.</li>
+    <li><span class="tbd">[PHASE 3: to be set.]</span></li>
+  </ol>
 
-  <div class="card">
-    <p><span class="tag">3</span> <span class="step-label">Realtor, phone call</span></p>
-    <p>Hi [Name], it's [Your name] with Coveredly. We're a new service in Essex County. Got thirty seconds?</p>
-    <p>[Wait for them to answer, then say:]</p>
-    <p>Thanks. Every deal you close needs insurance before anybody gets the keys, right? We have a free two-minute quiz that matches your client with one licensed agent. So they make one call instead of five, and it's easy to pass along during a busy closing.</p>
-    <p>For realtors, use "client" instead of "tenant" in the text message.</p>
-  </div>
-
-  <div class="card">
-    <p><span class="tag">4</span> <span class="step-label">Mortgage loan officer, phone call</span></p>
-    <p>Hi [Name], it's [Your name] with Coveredly. I'm from West Orange, and I'm calling loan officers in Essex County. Got thirty seconds?</p>
-    <p>[Wait for them to answer, then say:]</p>
-    <p>How often do you find yourself chasing homeowners policies at closing?</p>
-    <p>[Let them answer. Don't fill the silence.]</p>
-    <p>Yeah, that makes sense. The hold-up is usually that the agent can't confirm coverage until they've checked the home can be insured at all, and that takes a little time. We have a free quiz that gets your borrower matched with one licensed agent early, so that check happens before closing week instead of during it.</p>
-    <p>Would you be open to sharing the link with your borrowers?</p>
-    <p>[If yes, then say:] Great. I'll text it to you now.</p>
-    <p>Never call it a "lead." Loan officers hear that word and hang up.</p>
-  </div>
-
-  <div class="card">
-    <p><span class="tag">5</span> <span class="step-label">Voicemail</span></p>
-    <p>Hi [Name], it's [Your name] with Coveredly. I'm calling about a free two-minute insurance quiz you can hand your clients. No cost to you, no referral fee, nothing to sign. I'll try you again Thursday, or shoot me an email. Thanks, talk soon.</p>
-  </div>
-
-  <div class="card">
-    <p><span class="tag">6</span> <span class="step-label">When they push back</span></p>
-    <p><span class="step-label">"Are you paying us for this?"</span><br>Nope, and I won't. Paying someone who isn't licensed for insurance business is regulated, and I don't do it. This is just a free thing you can hand your tenants that makes your month easier.</p>
-    <p><span class="step-label">"We already have a vendor."</span><br>Totally fair. Nothing has to change. It doesn't cost you anything to keep a link in your packet.</p>
-    <p><span class="step-label">"Is this going to spam my tenants?"</span><br>No. One agent reaches out once, the way they asked to be contacted. If they don't respond, that's it. We don't sell anyone's info.</p>
-    <p><span class="step-label">"What about the buildings? We need landlord cover."</span><br>Good news, we can match landlord policies too. Once this is up and running, I'd love fifteen minutes on your portfolio: landlord policies, HO-6 for condo owners, liability. Same idea, but a real relationship with one agent.</p>
-  </div>
-</section>
-
-<section id="week1">
-  <h2>Week one: Essex calls</h2>
-  <p>This is the first week of outreach. It goes to property managers, realtors and loan officers, not agents. Every call has the same goal: a yes to sending the link, then the person forwards it to one client or tenant today.</p>
-
-  <table>
-    <thead><tr><th>Day</th><th>Who</th><th>Numbers</th><th>Call window</th></tr></thead>
-    <tbody>
-      <tr><td>Mon</td><td>Property managers, West Orange</td><td>18</td><td>9:00 to 11:00</td></tr>
-      <tr><td>Tue</td><td>Property managers, Montclair and town not confirmed</td><td>14</td><td>10:00 to 11:30</td></tr>
-      <tr><td>Wed</td><td>Realtors</td><td>16</td><td>9:00 to 11:00</td></tr>
-      <tr><td>Thu</td><td>Realtors who didn't answer, plus property manager follow-ups</td><td>Callbacks</td><td>10:00 to 11:30</td></tr>
-      <tr><td>Fri</td><td>Follow-ups, then the first agent call</td><td>Any</td><td>Any</td></tr>
-    </tbody>
-  </table>
-
-  <p><span class="step-label">Start with property managers.</span> One manager with six buildings can produce more than twenty realtors in a year, and it's the only channel where one yes keeps working without you.</p>
-
-  <div class="card">
-    <p><span class="tag">Yes</span> <span class="step-label">The yes is "I'll put it in the packet."</span> "Send me info" is not a yes. When someone says yes, send the link while you're still on the phone, then ask them to forward it to one client today. A yes you email an hour later is worth almost nothing.</p>
-  </div>
-
-  <p><span class="step-label">Say Essex, not Bergen.</span> You are from West Orange. That's the whole advantage on these calls, so lead with it.</p>
-
-  <h3>What to write down</h3>
-  <p>Every call gets three marks and nothing else:</p>
+  <h3>Live Links and Contact</h3>
   <ul>
-    <li>Reached a person? Y or N</li>
-    <li>Said yes to the link? Y or N</li>
-    <li>Said they'd forward it? Y or N</li>
+    <li>Website: <a href="https://getcoveredly.com" style="color:var(--orange);font-weight:600;">getcoveredly.com</a></li>
+    <li>Demo: <a href="https://claude.ai/artifact/3C9FZzWBJXJ7kkYY9Hjp2q" target="_blank" rel="noopener" style="color:var(--orange);font-weight:600;">Coveredly Mobile App Demo</a></li>
+    <li>Contact: hello@getcoveredly.com</li>
   </ul>
-
-  <h3>The number for Friday</h3>
-  <div class="card">
-    <p>Policyholder quiz completions in Essex County. Not calls, and not yeses. If it's zero after a full week of calls, the problem is upstream of the quiz, and it's the calls. Ten completions means the channel works. Thirty fills the county.</p>
-  </div>
-
-  <h3>Two things not to do</h3>
-  <ul>
-    <li><span class="step-label">Never offer a property manager, realtor or loan officer money per referral.</span> Paying an unlicensed person for insurance business is regulated and would put you personally at risk. This is a free benefit they hand their clients. Nothing changes hands.</li>
-    <li><span class="step-label">Never say you have agents ready in Essex.</span> You don't yet. Say the service is new, it's free, and the one agent comes once matching starts.</li>
-  </ul>
-</section>
-
-<section id="demo">
-  <h2>Coveredly Mobile App Demo</h2>
-  <p>See how the Coveredly experience works, from the policyholder's quiz to the agent side.</p>
-  <a class="btn" href="https://claude.ai/artifact/3C9FZzWBJXJ7kkYY9Hjp2q" target="_blank" rel="noopener">Open the Coveredly Mobile App Demo</a>
 </section>
 
 </div>
@@ -264,5 +208,16 @@
   Coveredly &middot; <a href="https://getcoveredly.com" style="color:var(--orange);font-weight:600;">getcoveredly.com</a> &middot; Insurance. Made <em style="color:var(--orange);font-style:italic;">Human.</em>
 </footer>
 
+<script>
+  function show(id) {
+    var target = document.getElementById(id);
+    if (!target || target.tagName !== 'SECTION') { id = 'overview'; target = document.getElementById(id); }
+    document.querySelectorAll('section').forEach(function (s) { s.classList.toggle('active', s === target); });
+    document.querySelectorAll('nav a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-tab') === id); });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1) || 'overview');
+</script>
 </body>
 </html>
