@@ -31,7 +31,9 @@
   ul { padding-left:20px; }
   li { margin-bottom:6px; }
   .card { background:var(--card); border-left:5px solid var(--orange); padding:14px 18px; margin:14px 0; border-radius:4px; }
-  table { width:100%; border-collapse:collapse; background:var(--card); margin:12px 0 18px; }
+  .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:12px 0 18px; border-radius:4px; }
+  table { width:100%; min-width:560px; border-collapse:collapse; background:var(--card); }
+  td { vertical-align:top; }
   th { background:var(--orange); color:#fff; text-align:left; padding:9px 10px; font-size:14px; font-weight:600; }
   td { padding:9px 10px; border-bottom:1px solid #f0c9a6; font-size:14px; }
   .step-label { font-weight:600; }
@@ -91,14 +93,14 @@
 
   <h3>For Agents</h3>
   <p>Agents complete a short quiz as well, ensuring every pairing fits both sides. Choose a monthly plan that matches your desired client volume:</p>
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>Tier</th><th>Monthly Price</th><th>Matched Leads</th><th>Cost Per Lead</th></tr></thead>
     <tbody>
       <tr><td>Rapport</td><td>$99/mo</td><td>6</td><td>$16.50</td></tr>
       <tr><td>Dialogue</td><td>$199/mo</td><td>12</td><td>$16.58</td></tr>
       <tr><td>Fluency</td><td>$349/mo</td><td>28</td><td>$12.46</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p><strong>Founding Agent Rate:</strong> Join during our pre-launch phase to lock in $39/month for 6 matched leads ($6.50/lead) for life. You pay nothing today—billing starts only when live matching begins.</p>
 
   <h3>Anti-Spam and Lead Replacement Rules</h3>
@@ -132,7 +134,7 @@
 
   <h3>Competitor Comparison</h3>
   <p>Legacy lead marketplaces force agents to choose between cheap, heavily resold leads or expensive exclusive leads—while offering zero compatibility matching. Coveredly delivers exclusive, human-vetted matches at a fraction of standard market prices.</p>
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>Feature / Metric</th><th>Shared Lead Marketplaces (EverQuote, QuoteWizard, SmartFinancial)</th><th>Traditional Exclusive Vendors (Parasol, SmartFinancial Exclusive)</th><th>Coveredly</th></tr></thead>
     <tbody>
       <tr><td>Cost Per Lead</td><td>$8 – $30 (shared P&amp;C)</td><td>$25 – $65+ (up to $120 for real-time/transfers)</td><td>$6.50 (Founding) / $12.46 – $16.58 (Standard)</td></tr>
@@ -141,7 +143,7 @@
       <tr><td>Matching Method</td><td>Automated zip code &amp; coverage filter</td><td>Automated zip code &amp; coverage filter</td><td>2-sided quiz + manual approval by a communications pro</td></tr>
       <tr><td>Policyholder Experience</td><td>Immediate flood of competing calls &amp; texts</td><td>High-pressure sales outreach</td><td>Spam-free, pressure-free 1-on-1 connection</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>Market pricing benchmarks compiled from 2026 industry cost indexes (InSifter, OneLife Marketing Solutions, Maverick Marketing, GetInsureLeads, DialSheet/ActiveProspect, and Vivin Sales).</p>
 
   <h3>Sources and Figures</h3>
@@ -182,7 +184,7 @@
   <h2>Business Model and Numbers</h2>
 
   <h3>Subscription Tiers</h3>
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>Tier</th><th>Price</th><th>Matched leads</th><th>Cost per lead</th></tr></thead>
     <tbody>
       <tr><td>Founding</td><td>$39/mo</td><td>6</td><td>$6.50</td></tr>
@@ -190,7 +192,7 @@
       <tr><td>Dialogue</td><td>$199/mo</td><td>12</td><td>$16.58</td></tr>
       <tr><td>Fluency</td><td>$349/mo</td><td>28</td><td>$12.46</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>Unit Economics and Overhead</h3>
   <p>At the founding rate, Coveredly's price per lead is $6.50. Shared leads are priced at about $5 to $30, and exclusive leads at about $25 to $120, according to the sources in the Competitive Comparison tab. <span class="tbd">[OVERHEAD: monthly tools, software, and other costs, to be filled in.]</span></p>
